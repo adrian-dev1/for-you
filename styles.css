@@ -33,6 +33,8 @@ html, body {
   /* Prevent iOS auto-zoom on input focus + give safe-area padding */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* Smooth momentum scrolling on iOS */
+  -webkit-overflow-scrolling: touch;
 }
 
 /* iOS safe-area insets so content clears the notch / home indicator */
@@ -622,71 +624,86 @@ body {
 /* Phones */
 @media (max-width: 640px) {
   :root { --body-size: 17px; }
-  .paper { padding: 48px 20px 90px; }
-  .paper-inner { gap: 52px; }
+  .paper { padding: 40px 22px 100px; }
+  .paper-inner { gap: 48px; }
 
   .topbar { padding: 13px 18px; }
   .topbar-meta { font-size: 11px; letter-spacing: 0.18em; }
-  .music-btn { padding: 5px 12px 5px 9px; font-size: 10px; }
+  .music-btn { padding: 7px 14px 7px 10px; font-size: 10px; min-height: 36px; }
 
   .opener-eyebrow { margin-bottom: 22px; font-size: 10px; letter-spacing: 0.24em; }
 
   .sec-prose, .sec-list { max-width: none; }
-  .sec-prose p { line-height: 1.65; }
+  .sec-prose p { line-height: 1.7; }
 
+  /* Flowers: text first, flower below — reads better on narrow screens */
   .flowers-grid {
     grid-template-columns: 1fr;
-    gap: 22px;
+    grid-template-rows: auto auto;
+    gap: 24px;
     text-align: left;
   }
-  .flowers-art { max-width: 130px; margin: 0 auto; }
+  .flowers-art {
+    order: 2;
+    max-width: 110px;
+    margin: 0;
+  }
+  .flowers-text { order: 1; }
 
-  .sec-pull { padding: 6px 0; }
-  .pull-mark { font-size: 56px; margin-bottom: 6px; }
-  .pull-text { font-size: clamp(20px, 5.6vw, 26px); }
+  .sec-pull { padding: 8px 0; }
+  .pull-mark { font-size: 52px; margin-bottom: 4px; }
+  .pull-text { font-size: clamp(19px, 5.2vw, 24px); }
 
   .sec-closing { max-width: none; }
 
   .sec-signoff { gap: 32px; padding-top: 12px; }
   .divider { width: 120px; }
 
-  .responses-grid { flex-direction: column; width: 100%; gap: 8px; }
+  .responses-grid { flex-direction: column; width: 100%; gap: 10px; }
   .resp-btn {
     width: 100%;
-    padding: 15px 20px;
-    font-size: 15px;
-    min-height: 48px;
+    padding: 16px 20px;
+    font-size: 16px;
+    min-height: 52px;
+    letter-spacing: 0.01em;
   }
   .responses-label { font-size: 11px; letter-spacing: 0.16em; text-align: center; }
   .responses-hint { font-size: 11px; text-align: center; }
 
-  .env-stage { padding: 32px 18px; }
-  .env-wrap { gap: 26px; max-width: 360px; }
-  .env { width: min(280px, 78vw); }
+  .env-stage { padding: 32px 20px; }
+  .env-wrap { gap: 28px; max-width: 360px; }
+  .env { width: min(300px, 84vw); }
   .env-label-name { font-size: clamp(40px, 12vw, 60px); }
   .env-btn {
-    padding: 14px 24px;
-    font-size: 14px;
-    min-height: 48px;
+    padding: 15px 28px;
+    font-size: 15px;
+    min-height: 52px;
+    width: min(280px, 78vw);
+    justify-content: center;
   }
+  .env-hint { font-size: 11px; }
 }
 
 /* Small phones (iPhone SE, etc.) */
 @media (max-width: 380px) {
   :root { --body-size: 16px; }
-  .paper { padding: 40px 16px 72px; }
-  .paper-inner { gap: 44px; }
+  .paper { padding: 36px 18px 80px; }
+  .paper-inner { gap: 40px; }
 
   .sig-yours { font-size: 11px; }
-  .sig-name { font-size: clamp(48px, 16vw, 64px); }
+  .sig-name { font-size: clamp(44px, 14vw, 60px); }
 
   .env-wrap { gap: 22px; }
-  .env { width: min(260px, 80vw); }
+  .env { width: min(270px, 84vw); }
   .env-label-small, .env-label-tiny { font-size: 10px; letter-spacing: 0.18em; }
   .env-hint { font-size: 11px; letter-spacing: 0.1em; }
+  .env-btn { width: 100%; }
 
   .topbar { padding: 11px 14px; }
-  .opener-line { font-size: clamp(38px, 11vw, 56px); }
+  .opener-line { font-size: clamp(36px, 11vw, 52px); }
+
+  .pull-text { font-size: clamp(18px, 5vw, 22px); }
+  .resp-btn { font-size: 15px; padding: 15px 16px; }
 }
 
 /* Landscape phones — keep envelope centered, shorten paddings */

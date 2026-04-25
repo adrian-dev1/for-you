@@ -130,6 +130,21 @@ const __TWEAKS_STYLE = `
   .twk-swatch::-webkit-color-swatch-wrapper{padding:0}
   .twk-swatch::-webkit-color-swatch{border:0;border-radius:5.5px}
   .twk-swatch::-moz-color-swatch{border:0;border-radius:5.5px}
+
+  @media (max-width: 520px) {
+    .twk-panel{
+      right:0!important;bottom:0!important;left:0;
+      width:100%;max-width:100%;
+      border-radius:20px 20px 0 0;
+      max-height:72vh;
+    }
+    .twk-hd{cursor:default;padding:14px 16px 10px}
+    .twk-body{padding:4px 16px 28px}
+    .twk-field,.twk-slider,.twk-btn{height:32px}
+    .twk-toggle{width:38px;height:22px}
+    .twk-toggle i{width:18px;height:18px}
+    .twk-toggle[data-on="1"] i{transform:translateX(16px)}
+  }
 `;
 
 // ── useTweaks ───────────────────────────────────────────────────────────────
